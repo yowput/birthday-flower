@@ -72,7 +72,7 @@ RIBBON_LIGHT, RIBBON_DARK = (255, 236, 226), (176, 120, 124)
 MORPHO_LIGHT, MORPHO_BLUE, MORPHO_EDGE = (120, 222, 255), (26, 120, 246), (22, 34, 84)
 DUST_COLOR = (150, 226, 255)
 
-USERNAME = "halilcolak.dev"
+USERNAME = ""
 HUD_SIZE = 25
 HUD_MARGIN = 56
 HUD_COLOR = (190, 190, 190)
@@ -1012,9 +1012,12 @@ class Painter:
     def _draw_hud(self, angle: float, bloom: float, letters: int) -> None:
         font, margin = self.hud_font, round(HUD_MARGIN * self.k)
         line = round(font.get_linesize() * 1.25)
-        lines = ((USERNAME, HUD_COLOR),
-                 (f"rotation {angle % 360:06.2f}°   bloom {bloom:4.0%}", HUD_DIM),
-                 (f"letters {letters:,}", HUD_DIM))
+        lines = [
+            (f"rotation {angle % 360:06.2f}°   bloom {bloom:4.0%}", HUD_DIM),
+            (f"letters {letters:,}", HUD_DIM),
+        ]
+        if USERNAME:
+            lines.insert(0, (USERNAME, HUD_COLOR))
         top = self.size[1] - margin - line * len(lines)
         for i, (s, color) in enumerate(lines):
             self.canvas.blit(font.render(s, True, color), (margin, top + i * line))
